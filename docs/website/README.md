@@ -44,6 +44,8 @@ progressive enhancements over the stills.
 | FAQ | `/faq.html` | `/ru/faq.html` |
 | Compare | `/compare.html` | `/ru/compare.html` |
 
+`/invite/` is the invitation page that opens the app's contact invitations; it carries `noindex`.
+
 ## Branding And Assets
 
 The approved SHIFROM artwork is copied without redrawing or recompression.
