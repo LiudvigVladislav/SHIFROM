@@ -41,11 +41,8 @@ progressive enhancements over the stills.
 | About | `/about.html` | `/ru/about.html` |
 | Roadmap | `/roadmap.html` | `/ru/roadmap.html` |
 | Support | `/donate.html` | `/ru/donate.html` |
-| Engineering | `/writeups/` | `/ru/writeups/` |
-| Field report | `/writeups/how-phantom-survives-dpi.html` | `/ru/writeups/how-phantom-survives-dpi.html` |
-
-The existing article slug is retained so previously shared links keep working.
-It is not the current product name.
+| FAQ | `/faq.html` | `/ru/faq.html` |
+| Compare | `/compare.html` | `/ru/compare.html` |
 
 ## Branding And Assets
 
@@ -111,9 +108,18 @@ donation copying on both successful and denied clipboard operations.
 
 ## Publication
 
-Repository changes do not publish the website. Publishing is a separate,
-approved step that replaces only the files of `site/` and leaves every other
-public resource of the domain untouched. Verify the live pages afterwards.
+Merging into `master` does not publish the website by itself. Publishing is a
+separate, approved step that replaces only the files of `site/` and leaves
+every other public resource of the domain untouched. Verify the live pages
+afterwards.
+
+The server, however, serves `site/`, `legal/` and `funding.json` directly
+from its own checkout of this repository: `deploy/docker-compose.yml` mounts
+`../site`, `../legal` and `../funding.json` read-only into the web server
+container. Whatever that checkout contains is live. When the checkout is
+updated to a newer `master`, for example while deploying another service,
+every change to these paths in `master` goes live with it. Keep changes that
+must not be published yet out of `master`.
 
 The legacy Liberapay and Buy Me a Coffee URLs and existing cryptocurrency
 addresses remain unchanged until verified replacements are supplied.

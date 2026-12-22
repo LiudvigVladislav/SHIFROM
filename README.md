@@ -3,8 +3,8 @@
 # SHIFROM
 
 End-to-end encrypted Android messaging with censorship-resistant transports,
-field-tested against carrier-grade DPI (TSPU) on specific Russian mobile networks
-and configurations. These tests do not establish universal resistance to filtering.
+field-tested on a limited set of networks and configurations. These tests do not
+establish universal resistance to filtering.
 
 [![Status: Alpha 2](https://img.shields.io/badge/status-alpha%202-orange)](#status)
 [![Release: v0.1.0-alpha.2](https://img.shields.io/badge/release-v0.1.0--alpha.2-orange)](https://github.com/LiudvigVladislav/SHIFROM/releases/tag/v0.1.0-alpha.2)
@@ -76,7 +76,7 @@ secret is not shipped to clients.
 - **REST send/poll fallback** when a carrier passes HTTPS but silently drops or stalls long-lived WebSocket traffic.
 - **Encrypted voice notes:** XChaCha20-Poly1305 encryption, bounded chunk upload,
   a ratcheted media manifest, and receiver reassembly. The media + REST path has
-  been exercised on Tele2 LTE.
+  been exercised on a mobile LTE network.
 - **Per-user signed-challenge authentication**, encrypted Android storage
   (SQLDelight + SQLCipher), store-and-forward delivery, disappearing messages,
   message edit/delete, and conversation mute/pin.

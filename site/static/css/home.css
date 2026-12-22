@@ -478,7 +478,8 @@ html:not(.js) .nav { position: absolute; }
   :is(html:not(.js), .static) .fbeat-line, :is(html:not(.js), .static) .fbeat .fine { margin-left: 0; margin-right: 0; }
   :is(html:not(.js), .static) .film-beats { position: relative; padding: 32px 16px 56px; gap: 36px; }
   :is(html:not(.js), .static) .route-figure { aspect-ratio: 390 / 844; margin-top: -30%; }
-  :is(html:not(.js), .static) .route-copy { margin-bottom: 0; }
+  :is(html:not(.js), .static) .route-copy { right: auto; margin-bottom: 0; }
+  :is(html:not(.js), .static) .route-fine { right: auto; }
   :is(html:not(.js), .static) .lab-wss { right: 60.26%; top: 60.95%; }
   :is(html:not(.js), .static) .lab-reality { left: 50%; top: 38.45%; }
   :is(html:not(.js), .static) .lab-tor { left: 50%; top: 74.44%; }

@@ -63,7 +63,6 @@
   <nav class="links" aria-label="Main">
     <a href="/about.html">About</a>
     <a href="/roadmap.html" aria-current="page">Roadmap</a>
-    <a href="/writeups/">Engineering</a>
     <a href="/faq.html">FAQ</a>
     <a href="/compare.html">Compare</a>
     <a href="/donate.html">Support</a>
@@ -79,7 +78,6 @@
         <a href="/">Home</a>
         <a href="/about.html">About</a>
         <a href="/roadmap.html" aria-current="page">Roadmap</a>
-        <a href="/writeups/">Engineering</a>
         <a href="/faq.html">FAQ</a>
         <a href="/compare.html">Compare</a>
         <a href="/donate.html">Support</a>
@@ -128,22 +126,22 @@
         <dl class="lg">
           <div class="lg-row" data-status="shipped" data-area="crypto">
             <dt class="lg-item"><i class="ind ind-s" aria-hidden="true"></i>End-to-end encryption</dt>
-            <dd class="lg-desc">Double Ratchet over libsodium, ED25519 identity keys, X3DH session setup.</dd>
+            <dd class="lg-desc">Double Ratchet over libsodium, X25519 and Ed25519 keys, X3DH session setup.</dd>
             <dd class="lg-meta"><span>Cryptography</span><span>Shipped</span></dd>
           </div>
           <div class="lg-row" data-status="shipped" data-area="crypto">
             <dt class="lg-item"><i class="ind ind-s" aria-hidden="true"></i>Sealed sender</dt>
-            <dd class="lg-desc">Every message and read receipt hides the sender from the relay.</dd>
+            <dd class="lg-desc">The sender’s key is encrypted inside the message, and the relay does not store it with the message. While you are sending, the relay can still see who is connected.</dd>
             <dd class="lg-meta"><span>Cryptography</span><span>Shipped</span></dd>
           </div>
           <div class="lg-row" data-status="shipped" data-area="messaging">
             <dt class="lg-item"><i class="ind ind-s" aria-hidden="true"></i>Text messaging (1:1)</dt>
-            <dd class="lg-desc">Works across Direct WSS, REALITY and REST fallback, with idempotent delivery. Reliability has been measured only in founder-run field tests.</dd>
+            <dd class="lg-desc">Works across Direct WSS, REALITY and REST fallback, with idempotent delivery. Reliability has been measured only in our own field tests.</dd>
             <dd class="lg-meta"><span>Messaging</span><span>Shipped</span></dd>
           </div>
           <div class="lg-row" data-status="shipped" data-area="transport">
             <dt class="lg-item"><i class="ind ind-s" aria-hidden="true"></i>REALITY transport</dt>
-            <dd class="lg-desc">VLESS+REALITY field-tested against Russia’s TSPU on specific networks and dates. This does not establish universal resistance to filtering.</dd>
+            <dd class="lg-desc">VLESS+REALITY field-tested on a limited set of networks. This does not establish universal resistance to filtering.</dd>
             <dd class="lg-meta"><span>Transport</span><span>Shipped</span></dd>
           </div>
           <div class="lg-row" data-status="shipped" data-area="messaging">
@@ -153,7 +151,7 @@
           </div>
           <div class="lg-row" data-status="shipped" data-area="crypto">
             <dt class="lg-item"><i class="ind ind-s" aria-hidden="true"></i>Contact verification</dt>
-            <dd class="lg-desc">Mutual ED25519 fingerprint check, with QR exchange.</dd>
+            <dd class="lg-desc">Mutual public key check, with QR exchange.</dd>
             <dd class="lg-meta"><span>Cryptography</span><span>Shipped</span></dd>
           </div>
           <div class="lg-row" data-status="shipped" data-area="transport">
@@ -246,7 +244,6 @@
     <a href="/donate.html">Donate</a>
     <a href="/about.html">About</a>
     <a href="/roadmap.html">Roadmap</a>
-    <a href="/writeups/">Engineering</a>
     <a href="/faq.html">FAQ</a>
     <a href="/compare.html">Compare</a>
     <a class="foot-top" href="#top">Back to top</a>

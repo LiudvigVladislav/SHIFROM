@@ -16,7 +16,7 @@
     {
       "guid": "phantom-messenger",
       "name": "SHIFROM",
-      "description": "An open-source, Android-first end-to-end encrypted messenger in Alpha 2. Current development builds include 1:1 text messaging, encrypted voice notes, Direct WSS, VLESS+REALITY, a Tor text path, REST fallback, and a Rust relay. Founder-run field tests covered specific devices and configurations on Yota, T2, and MTS in Russia's Irkutsk Region; they do not establish universal resistance to filtering. The custom protocol composition has not received an independent third-party security audit. iOS and production web clients are planned, not shipped. These funding.json amounts are donation and grant milestones. They are a separate funding route from the $250,000 pre-seed round described in the investor materials, and the two are alternatives for the same work rather than additive budgets.",
+      "description": "An open-source, Android-first end-to-end encrypted messenger in Alpha 2. Current development builds include 1:1 text messaging, encrypted voice notes, Direct WSS, VLESS+REALITY, a Tor text path, REST fallback, and a Rust relay. Field tests covered a limited set of devices and networks; they do not establish universal resistance to filtering. The custom protocol composition has not received an independent third-party security audit. iOS and production web clients are planned, not shipped. These funding.json amounts are donation and grant milestones. They are a separate funding route from the $250,000 pre-seed round described in the investor materials, and the two are alternatives for the same work rather than additive budgets.",
       "webpageUrl": {
         "url": "https://shifrom.com"
       },

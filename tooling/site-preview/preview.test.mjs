@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { after, before, test } from 'node:test';
 
 const root = new URL('../../', import.meta.url);
-const pages = ['/', '/about.html', '/roadmap.html', '/donate.html', '/writeups/', '/writeups/how-phantom-survives-dpi.html'];
+const pages = ['/', '/about.html', '/roadmap.html', '/donate.html', '/faq.html', '/compare.html'];
 const routes = pages.flatMap(route => [route, `/ru${route}`]);
 let server;
 let base;
