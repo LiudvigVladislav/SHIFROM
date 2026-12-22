@@ -41,11 +41,8 @@ progressive enhancements over the stills.
 | About | `/about.html` | `/ru/about.html` |
 | Roadmap | `/roadmap.html` | `/ru/roadmap.html` |
 | Support | `/donate.html` | `/ru/donate.html` |
-| Engineering | `/writeups/` | `/ru/writeups/` |
-| Field report | `/writeups/how-phantom-survives-dpi.html` | `/ru/writeups/how-phantom-survives-dpi.html` |
-
-The existing article slug is retained so previously shared links keep working.
-It is not the current product name.
+| FAQ | `/faq.html` | `/ru/faq.html` |
+| Compare | `/compare.html` | `/ru/compare.html` |
 
 ## Branding And Assets
 
