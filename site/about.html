@@ -123,7 +123,7 @@
   <section class="ab-hostile" aria-labelledby="ab-hostile-h">
     <h2 id="ab-hostile-h" class="ho-title" data-words>Built assuming the network is hostile.</h2>
     <div class="ho-body">
-      <p data-rise>Messages are end-to-end encrypted with a custom Double Ratchet implementation over libsodium, using ED25519 identity keys generated on your device. Sealed-sender-style envelopes reduce sender metadata exposed to the relay. The relay still observes timing, message size, authenticated sessions, and delivery destinations.</p>
+      <p data-rise>Messages are end-to-end encrypted with a custom Double Ratchet implementation over libsodium, using X25519 and Ed25519 keys generated on your device. Sealed-sender-style envelopes reduce sender metadata exposed to the relay. The relay still observes timing, message size, authenticated sessions, and delivery destinations.</p>
       <p data-rise>To stay reachable under censorship, the app routes through several transports and falls back automatically when a route is blocked. REALITY changes the wire pattern but does not provide anonymity or guaranteed censorship bypass. Everything is open-source under AGPL-3.0-or-later.</p>
       <div class="ho-tm" data-rise>
         <p>The assumptions, adversaries, and out-of-scope cases are written down in&nbsp;full&nbsp;—</p>

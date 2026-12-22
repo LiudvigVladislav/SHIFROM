@@ -7,15 +7,15 @@ Important qualifiers that travel with every claim below:
 - SHIFROM is in Alpha 2. Source builds and tagged development snapshots are on GitHub; apart from the historical Alpha 1 test APK, there is no public end-user build or open beta yet. Public builds come with Beta.
 - The custom protocol composition has not yet received an independent security audit.
 - Group chats and calls are not production-ready.
-- REALITY makes traffic resemble ordinary TLS. It is not an anonymity system and may not bypass every DPI policy; founder-run tests covered specific networks and dates.
+- REALITY makes traffic resemble ordinary TLS. It is not an anonymity system and may not bypass every DPI policy; it has been tested only on a limited set of networks.
 - Sealed-sender-style envelopes reduce sender metadata, but the relay can still observe timing, message sizes, authenticated sessions and delivery destinations.
 
 ## What it does
 
-- End-to-end encryption: a Double Ratchet implementation over libsodium, ED25519 identity keys generated on the device, X3DH session setup. The relay never sees plaintext; identity keys never leave the phone.
+- End-to-end encryption: a Double Ratchet implementation over libsodium, X25519 and Ed25519 keys generated on the device, X3DH session setup. The relay never sees plaintext; identity keys never leave the phone.
 - Several ways to reach the network: Direct WSS (encrypted WebSocket over TLS), REALITY/Xray, Tor (v3 onion, text only) and a REST fallback for when WebSocket frames are silently dropped. When one route is blocked, another takes over. An offline mesh is planned (research stage).
-- Three privacy modes: Standard (direct first, lowest latency), Private (REALITY first; not an anonymity mode), Ghost (Tor only; never silently downgrades, fails visibly instead; text only).
-- Contact verification by mutual ED25519 fingerprint check and QR exchange. Encrypted voice notes.
+- Three privacy modes: Standard (direct first, lowest latency), Private (REALITY first; not an anonymity mode), Ghost (Tor only; never silently downgrades, fails visibly instead; text only; not available yet).
+- Contact verification by mutual public key check and QR exchange. Encrypted voice notes.
 - Fully open source: the code, the threat model, known issues and architecture decisions are public.
 
 ## Pages
