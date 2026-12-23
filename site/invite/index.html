@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Contact invitation · SHIFROM</title>
+  <link rel="icon" href="/static/favicon.png">
+  <style>
+    @font-face { font-family: Inter; src: url('/static/fonts/inter-latin.woff2') format('woff2'); font-display: swap; }
+    @font-face { font-family: Inter; src: url('/static/fonts/inter-cyrillic.woff2') format('woff2'); font-display: swap; unicode-range: U+0400-052F; }
+    * { box-sizing: border-box; letter-spacing: 0; }
+    body { margin: 0; background: #0b0d11; color: #f4f6fa; font: 15px/1.6 Inter, sans-serif; }
+    a { color: #58dce8; text-underline-offset: 4px; }
+    header { border-bottom: 1px solid #292d35; }
+    .header-inner { max-width: 900px; margin: auto; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { color: #f4f6fa; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 34px; height: 34px; object-fit: contain; }
+    .languages { display: flex; gap: 6px; }
+    .languages button { border: 0; border-radius: 4px; background: transparent; color: #b6bdc9; padding: 8px 10px; cursor: pointer; font: inherit; min-height: 40px; }
+    .languages button[aria-pressed="true"] { color: #f4f6fa; background: #282c36; }
+    main { max-width: 580px; margin: 64px auto; padding: 0 24px; }
+    h1 { font-size: 28px; line-height: 1.25; margin: 0 0 20px; overflow-wrap: anywhere; }
+    p { color: #b6bdc9; margin: 14px 0; }
+    #contact { margin: 28px 0; border-top: 1px solid #292d35; border-bottom: 1px solid #292d35; padding: 24px 0; }
+    #username { color: #f4f6fa; font-size: 20px; font-weight: 600; margin: 0 0 12px; overflow-wrap: anywhere; }
+    textarea { display: block; resize: none; width: 100%; min-height: 92px; border: 1px solid #454b58; border-radius: 4px; background: #171a21; color: #d9deea; padding: 12px; font: 13px/1.5 monospace; overflow-wrap: anywhere; }
+    .actions { display: flex; align-items: stretch; flex-wrap: wrap; gap: 12px; margin: 24px 0 16px; }
+    .button { padding: 12px 18px; min-height: 48px; border: 1px solid #454b58; border-radius: 4px; font: inherit; font-weight: 500; cursor: pointer; text-decoration: none; background: #1d222b; color: #f4f6fa; text-align: center; }
+    .primary { background: #58dce8; border-color: #58dce8; color: #081216; }
+    a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid #f6bd60; outline-offset: 4px; }
+    #status { color: #f6bd60; min-height: 26px; }
+    .secondary { border-top: 1px solid #292d35; margin-top: 32px; padding-top: 20px; }
+    footer { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 36px; font-size: 13px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 420px) { main { margin-top: 36px; } .actions { flex-direction: column; } .header-inner { padding: 14px 20px; } }
+  </style>
+</head>
+<body>
+  <header><div class="header-inner">
+    <a class="brand" href="/" id="home"><img src="/static/logo-mark.png" alt="" width="34" height="34">SHIFROM</a>
+    <nav class="languages" aria-label="Language"><button type="button" data-language="en" aria-pressed="true">EN</button><button type="button" data-language="ru" aria-pressed="false">RU</button></nav>
+  </div></header>
+  <main>
+    <h1 data-copy="title">Contact invitation</h1>
+    <p id="description">This invitation has no valid contact.</p>
+    <section id="contact" hidden aria-labelledby="username">
+      <p id="username"></p>
+      <textarea id="contact-text" readonly aria-label="Contact key" spellcheck="false"></textarea>
+      <div class="actions">
+        <a id="open-app" class="button primary" data-copy="open">Open SHIFROM</a>
+        <button id="copy-contact" class="button" type="button" data-copy="copy">Copy contact</button>
+      </div>
+      <p data-copy="confirm">The app will ask you to confirm before adding this contact.</p>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <noscript><p>JavaScript is required to open this invitation. / Для открытия приглашения нужен JavaScript.</p></noscript>
+    <div class="secondary">
+      <a href="https://github.com/LiudvigVladislav/SHIFROM/releases" rel="noreferrer" data-copy="releases">Application releases</a>
+      <p data-copy="availability">The current verified build is not published here yet.</p>
+    </div>
+    <footer><a id="terms" href="https://shifrom.com/terms" data-copy="terms">Terms</a><a id="privacy" href="https://shifrom.com/privacy" data-copy="privacy">Privacy</a></footer>
+  </main>
+  <script>
+    (() => {
+      const copy = {
+        en: { title: 'Contact invitation', valid: 'You received an invitation to add a SHIFROM contact.', invalid: 'This invitation has no valid contact.', open: 'Open SHIFROM', copy: 'Copy contact', confirm: 'The app will ask you to confirm before adding this contact.', releases: 'Application releases', availability: 'The current verified build is not published here yet.', terms: 'Terms', privacy: 'Privacy', copied: 'Contact copied.', selected: 'Contact selected. Copy it using your browser.', key: 'Contact key' },
+        ru: { title: 'Приглашение в контакты', valid: 'Вам отправили приглашение добавить контакт в SHIFROM.', invalid: 'В приглашении нет корректного контакта.', open: 'Открыть SHIFROM', copy: 'Копировать контакт', confirm: 'Перед добавлением контакта приложение запросит ваше подтверждение.', releases: 'Версии приложения', availability: 'Текущая проверенная сборка здесь пока не опубликована.', terms: 'Условия', privacy: 'Конфиденциальность', copied: 'Контакт скопирован.', selected: 'Контакт выделен. Скопируйте его средствами браузера.', key: 'Ключ контакта' },
+      };
+      function decode(token) {
+        if (!token || token.length > 116 || !/^[A-Za-z0-9_-]+={0,2}$/.test(token)) return null;
+        try {
+          const binary = atob(token.replace(/-/g, '+').replace(/_/g, '/'));
+          if (binary.length > 85) return null;
+          const padded = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_');
+          const canonical = padded.replace(/=+$/, '');
+          if (token.replace(/=+$/, '') !== canonical || (token.includes('=') && token !== padded)) return null;
+          const text = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(binary, char => char.charCodeAt(0)));
+          const match = /^([a-z0-9_]{3,20}):([a-fA-F0-9]{64})$/.exec(text);
+          if (!match) return null;
+          return { username: match[1], text, token: canonical };
+        } catch { return null; }
+      }
+      let contact = null;
+      const contactText = document.getElementById('contact-text');
+      let language = navigator.language.toLowerCase().startsWith('ru') ? 'ru' : 'en';
+      function render() {
+        document.documentElement.lang = language;
+        document.title = copy[language].title + ' · SHIFROM';
+        document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = copy[language][node.dataset.copy]; });
+        document.querySelectorAll('[data-language]').forEach(node => { node.setAttribute('aria-pressed', String(node.dataset.language === language)); });
+        document.getElementById('description').textContent = copy[language][contact ? 'valid' : 'invalid'];
+        document.getElementById('home').href = language === 'ru' ? '/ru/' : '/';
+        document.getElementById('terms').href = 'https://shifrom.com/terms' + (language === 'ru' ? '/ru' : '');
+        document.getElementById('privacy').href = 'https://shifrom.com/privacy' + (language === 'ru' ? '/ru' : '');
+        contactText.setAttribute('aria-label', copy[language].key);
+        document.getElementById('status').textContent = '';
+      }
+      document.querySelectorAll('[data-language]').forEach(button => { button.addEventListener('click', () => { language = button.dataset.language; render(); }); });
+      function updateContact() {
+        contact = !location.search && location.pathname === '/invite/' ? decode(location.hash.slice(1)) : null;
+        document.getElementById('contact').hidden = !contact;
+        document.getElementById('username').textContent = contact ? '@' + contact.username : '';
+        contactText.value = contact ? contact.text : '';
+        const open = document.getElementById('open-app');
+        if (contact) open.href = 'shifrom://invite/' + contact.token;
+        else open.removeAttribute('href');
+        render();
+      }
+      document.getElementById('copy-contact').addEventListener('click', async () => {
+        if (!contact) return;
+        try { await navigator.clipboard.writeText(contact.text); document.getElementById('status').textContent = copy[language].copied; }
+        catch { contactText.focus(); contactText.select(); document.getElementById('status').textContent = copy[language].selected; }
+      });
+      window.addEventListener('hashchange', updateContact);
+      updateContact();
+    })();
+  </script>
+</body>
+</html>
